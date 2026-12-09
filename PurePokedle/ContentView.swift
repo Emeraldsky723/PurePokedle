@@ -18,29 +18,25 @@ struct ContentView: View {
     @State var text6 = ""
     
     @State var counter = 0
-    
+    @State var right = false
     
     @State var stay = false
- 
     @State var stay1 = true
     @State var stay2 = true
     @State var stay3 = true
     @State var stay4 = true
     @State var stay5 = true
     
-    var pokemon = "hello"
+    @State var pokemon = /*PokemonClass()*/ "Hello"
     
     
     
     var body: some View {
         VStack {
-          
-            
             TextField(text, text: $text)
                 .onSubmit {
                     counter = counter + 1
-                   
-           stay = true
+                    stay = true
                     stay1 = false
                 }
                 .frame(width: 370, height: 100)
@@ -103,19 +99,29 @@ struct ContentView: View {
                     counter = counter + 1
                     print(counter)
                     stay5 = true
-            
+                    
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
                 .disabled(stay5)
             
             
-            
-            
-            
+        }
+        .onAppear()
+        {
+           //pokemon.grabPokemon()
+        }
+        .alert("You Win", isPresented: $right)
+        {
+            Text("Congrats, You guessed \(pokemon/*.name*/) Correctly!")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
+        
+    }
+    func isRight (text : String)
+    {
+        
     }
     
 }
