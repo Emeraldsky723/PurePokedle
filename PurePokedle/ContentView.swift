@@ -30,7 +30,6 @@ struct ContentView: View {
     @State var pokemon = /*PokemonClass()*/ "Hello"
     
     
-    
     var body: some View {
         VStack {
             TextField(text, text: $text)
