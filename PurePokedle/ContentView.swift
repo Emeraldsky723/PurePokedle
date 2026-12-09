@@ -24,7 +24,6 @@ struct ContentView: View {
     @State var stay2 = false
     @State var stay3 = false
     
-    
     var body: some View {
         VStack {
             
