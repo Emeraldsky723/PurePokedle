@@ -15,7 +15,7 @@ class PokemonClass{
                 let content = try String(contentsOf: fileURL, encoding: .utf8)
                 var array = content.split(whereSeparator:\.isNewline)
                 name = String(array.randomElement() ?? "")
-                print(name)
+            //    print(name)
             } catch {
                 print("Failed to read file: \(error.localizedDescription)")
             }

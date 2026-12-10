@@ -28,8 +28,10 @@ struct ContentView: View {
     @State var stay4 = true
     @State var stay5 = true
     
-    var pokemon = "hello"
-    
+    var pokemon = PokemonClass()
+
+   @State var pokemonName = ""
+  
     
     
     @FocusState var box1
@@ -147,6 +149,11 @@ struct ContentView: View {
             
             
             
+        }
+        .onAppear(){
+         pokemon.grabPokemon()
+            pokemonName = pokemon.name
+             print(pokemonName) 
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
