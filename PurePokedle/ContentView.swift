@@ -32,22 +32,51 @@ struct ContentView: View {
     
     
     
+    @FocusState var box1
+    @FocusState var box2
+    @FocusState var box3
+    @FocusState var box4
+    @FocusState var box5
+    @FocusState var box6
+    
+    
+    @FocusState private var focusedField
+    
+    
+    
+    
     var body: some View {
         VStack {
           
-            
+            //// FIRST ONE
             TextField(text, text: $text)
                 .onSubmit {
                     counter = counter + 1
                    
+                   
+                    
            stay = true
                     stay1 = false
+                   
+                    
+                    
+                    
+           box2 = true
+                    
+                    
+                    
+                    
+                    
+                  
+                   
+                    
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .disabled(stay)
+                .focused($focusedField)
+               // .disabled(stay)
                
-
+// FIRST ONE
             
             TextField("", text: $text2)
                 .onSubmit {
@@ -59,8 +88,8 @@ struct ContentView: View {
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .disabled(stay1)
-            
+                //.disabled(stay1)
+                .focused($focusedField)
             
             TextField("", text: $text3)
                 .onSubmit {
@@ -71,6 +100,7 @@ struct ContentView: View {
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
+                .focused($box3)
                 .disabled(stay2)
                
             
@@ -79,10 +109,12 @@ struct ContentView: View {
                     counter = counter + 1
                     print(counter)
                     stay3 = true
+          
                     stay4 = false
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
+                .focused($box4)
                 .disabled(stay3)
                
             
@@ -96,6 +128,7 @@ struct ContentView: View {
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
+                .focused($box5)
                 .disabled(stay4)
             
             TextField("", text: $text6)
@@ -107,6 +140,7 @@ struct ContentView: View {
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
+                .focused($box6)
                 .disabled(stay5)
             
             
