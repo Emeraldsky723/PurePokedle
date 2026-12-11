@@ -11,21 +11,29 @@ import SwiftUI
 struct ContentView: View {
     
     
-   
+    @State var text: [String] = Array(repeating: "", count: 12)
+    @State var textb: [Bool] = [true] + Array(repeating: false, count: 11)
+    @State var textf: [Bool] = Array(repeating: false, count: 12)
+    @State var text2: [String] = Array(repeating: "", count: 12)
+    @State var textb2: [Bool] = Array(repeating: false, count: 12)
+    @State var textf2: [Bool] = Array(repeating: false, count: 12)
+    @State var text3: [String] = Array(repeating: "", count: 12)
+    @State var textb3: [Bool] = Array(repeating: false, count: 12)
+    @State var textf3: [Bool] = Array(repeating: false, count: 12)
+    @State var text4: [String] = Array(repeating: "", count: 12)
+    @State var textb4: [Bool] = Array(repeating: false, count: 12)
+    @State var textf4: [Bool] = Array(repeating: false, count: 12)
+    @State var text5: [String] = Array(repeating: "", count: 12)
+    @State var textb5: [Bool] = Array(repeating: false, count: 12)
+    @State var textf5: [Bool] = Array(repeating: false, count: 12)
+    @State var text6: [String] = Array(repeating: "", count: 12)
+    @State var textb6: [Bool] = Array(repeating: false, count: 12)
+    @State var textf6: [Bool] = Array(repeating: false, count: 12)
     
-    // I got this from stackoverflow and the ai that shows up when you make a google search. I am not usuing it in the exact intended way but it will work for my purpouses.
-    enum NextBox: Hashable {
-        case box1
-        case box2
-        case box3
-        case box4
-        case box5
-        case box6
-        case clickOff
-        
-       }
-    
-    
+    @State var counter = 0
+    @State var right = false
+    @State var done = false
+    @State var name: [String] = []
     
     @State var stay = false
     @State var stay1 = true
@@ -37,22 +45,7 @@ struct ContentView: View {
     var pokemon = PokemonClass()
 
    @State var pokemonName = ""
-  
-    
-    
-
-    @FocusState var box1
-    @FocusState var box2
-    @FocusState var box3
-    @FocusState var box4
-    @FocusState var box5
-    @FocusState var box6
-    
-    
-    @FocusState private var focusedField: NextBox?
-
-   
- main
+    @FocusState var focusfield: Int?
     
     
     
@@ -167,7 +160,7 @@ struct ContentView: View {
             HStack{
                 ForEach(text.enumerated(), id: \.element)
                 {index, texts in TextField("", text: $text[index])
-                        .focused($focusPos, equals: index)
+                        .focused($focusfield, equals: index)
                         .onSubmit {
                         }
                         .containerRelativeFrame(.horizontal) {
