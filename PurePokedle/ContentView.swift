@@ -10,15 +10,31 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @State var text = ""
-    @State var text2 = ""
-    @State var text3 = ""
-    @State var text4 = ""
-    @State var text5 = ""
-    @State var text6 = ""
+    
+    @State var text: [String] = Array(repeating: "", count: 12)
+    @State var textb: [Bool] = [true] + Array(repeating: false, count: 11)
+    @State var textf: [Bool] = Array(repeating: false, count: 12)
+    @State var text2: [String] = Array(repeating: "", count: 12)
+    @State var textb2: [Bool] = Array(repeating: false, count: 12)
+    @State var textf2: [Bool] = Array(repeating: false, count: 12)
+    @State var text3: [String] = Array(repeating: "", count: 12)
+    @State var textb3: [Bool] = Array(repeating: false, count: 12)
+    @State var textf3: [Bool] = Array(repeating: false, count: 12)
+    @State var text4: [String] = Array(repeating: "", count: 12)
+    @State var textb4: [Bool] = Array(repeating: false, count: 12)
+    @State var textf4: [Bool] = Array(repeating: false, count: 12)
+    @State var text5: [String] = Array(repeating: "", count: 12)
+    @State var textb5: [Bool] = Array(repeating: false, count: 12)
+    @State var textf5: [Bool] = Array(repeating: false, count: 12)
+    @State var text6: [String] = Array(repeating: "", count: 12)
+    @State var textb6: [Bool] = Array(repeating: false, count: 12)
+    @State var textf6: [Bool] = Array(repeating: false, count: 12)
+    @FocusState var focusPos: Int?
     
     @State var counter = 0
     @State var right = false
+    @State var done = false
+    @State var name: [String] = []
     
     @State var stay = false
     @State var stay1 = true
@@ -27,102 +43,180 @@ struct ContentView: View {
     @State var stay4 = true
     @State var stay5 = true
     
-    @State var pokemon = /*PokemonClass()*/ "Hello"
+    @State var pokemon = PokemonClass()
     
     
     var body: some View {
         VStack {
-            TextField(text, text: $text)
-                .onSubmit {
-                    counter = counter + 1
-                    stay = true
-                    stay1 = false
+            HStack{
+                ForEach(text.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text[index])
+                        .focused($focusPos, equals: index)
+                        .onSubmit {
+                            if index < 11
+                            {
+                                focusPos = index + 1
+                            }
+                            else
+                            {
+                                focusPos = nil
+                            }
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay)
-               
-
-            
-            TextField("", text: $text2)
-                .onSubmit {
-                    counter = counter + 1
-                    print(counter)
-                    stay1 = true
-                    stay2 = false
-                    
+            }
+            HStack{
+                ForEach(text2.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text2[index])
+                        .onSubmit {
+                            textb2[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay1)
-            
-            
-            TextField("", text: $text3)
-                .onSubmit {
-                    counter = counter + 1
-                    print(counter)
-                    stay2 = true
-                    stay3 = false
+            }
+            HStack{
+                ForEach(text3.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text3[index])
+                        .onSubmit {
+                            textb3[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay2)
-               
-            
-            TextField("", text: $text4)
-                .onSubmit {
-                    counter = counter + 1
-                    print(counter)
-                    stay3 = true
-                    stay4 = false
+            }
+            HStack{
+                ForEach(text4.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text4[index])
+                        .onSubmit {
+                            textb4[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay3)
-               
-            
-        
-            TextField("", text: $text5)
-                .onSubmit {
-                    counter = counter + 1
-                    print(counter)
-                    stay4 = true
-                    stay5 = false
+            }
+            HStack{
+                ForEach(text5.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text5[index])
+                        .onSubmit {
+                            textb5[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay4)
-            
-            TextField("", text: $text6)
-                .onSubmit {
-                    counter = counter + 1
-                    print(counter)
-                    stay5 = true
-                    
+            }
+            HStack{
+                ForEach(text6.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text6[index])
+                        .onSubmit {
+                            textb6[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
                 }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .disabled(stay5)
-            
+            }
             
         }
+        .padding(10)
         .onAppear()
         {
-           //pokemon.grabPokemon()
+            pokemon.grabPokemon()
+            for letter in pokemon.name
+            {
+                name.append(String(letter))
+            }
+            while name.count < 12
+            {
+                name.append("")
+            }
+            print(name)
         }
         .alert("You Win", isPresented: $right)
         {
-            Text("Congrats, You guessed \(pokemon/*.name*/) Correctly!")
+            Text("Congrats, You guessed \(pokemon.name) Correctly!")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.black)
+        
+        .alert("You Lose", isPresented: $done)
+        {
+            Text("I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
         
     }
-    func isRight (text : String)
+    func isGuess6(counted: Int) -> Bool
+    {
+        if(counted == 6)
+        {
+            return true
+        }
+        else
+        {
+            return false
+        }
+    }
+    func toString(splitup: [String]) -> String
+    {
+        var ans = ""
+        for letters in splitup
+        {
+            ans += letters
+        }
+        return ans
+    }
+    func allFin(boolAr: [Bool]) -> Bool
+    {
+        var f = true
+        for b in boolAr
+        {
+            f = b && f
+        }
+        return f
+    }
+    func isRight(guess: String,pokemon: String) -> Bool
     {
         
+        return false
     }
-    
 }
 #Preview {
     ContentView()
