@@ -20,6 +20,20 @@ struct ContentView: View {
     @State var counter = 0
     
     
+    // I got this from stackoverflow and the ai that shows up when you make a google search. I am not usuing it in the exact intended way but it will work for my purpouses.
+    enum NextBox: Hashable {
+        case box1
+        case box2
+        case box3
+        case box4
+        case box5
+        case box6
+        case clickOff
+        
+       }
+    
+    
+    
     @State var stay = false
  
     @State var stay1 = true
@@ -42,7 +56,7 @@ struct ContentView: View {
     @FocusState var box6
     
     
-    @FocusState private var focusedField
+    @FocusState private var focusedField: NextBox?
     
     
     
@@ -59,26 +73,19 @@ struct ContentView: View {
                     
            stay = true
                     stay1 = false
-                   
                     
+                 print(stay1)
                     
-                    
-           box2 = true
-                    
-                    
-                    
-                    
-                    
-                  
-                   
-                    
+                    focusedField = .box2
+             
+    
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .focused($focusedField)
-               // .disabled(stay)
+                .focused($focusedField, equals: .box1)
+     .disabled(stay)
                
-// FIRST ONE
+// FIRST ONE END
             
             TextField("", text: $text2)
                 .onSubmit {
@@ -86,12 +93,17 @@ struct ContentView: View {
                     print(counter)
                     stay1 = true
                     stay2 = false
-                    
+                    focusedField = .box3
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                //.disabled(stay1)
-                .focused($focusedField)
+                .focused($focusedField, equals: .box2)
+       .disabled(stay1)
+              
+            
+            
+// SECOND ONE END
+            
             
             TextField("", text: $text3)
                 .onSubmit {
@@ -99,13 +111,15 @@ struct ContentView: View {
                     print(counter)
                     stay2 = true
                     stay3 = false
+                    focusedField = .box4
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .focused($box3)
+                .focused($focusedField, equals: .box3)
                 .disabled(stay2)
                
             
+            // THIRD ONE END
             TextField("", text: $text4)
                 .onSubmit {
                     counter = counter + 1
@@ -113,39 +127,43 @@ struct ContentView: View {
                     stay3 = true
           
                     stay4 = false
+                    focusedField = .box5
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .focused($box4)
+                .focused($focusedField, equals: .box4)
                 .disabled(stay3)
                
             
-        
+        // FOURTH ONE DONE
             TextField("", text: $text5)
                 .onSubmit {
                     counter = counter + 1
                     print(counter)
                     stay4 = true
                     stay5 = false
+                    focusedField = .box6
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .focused($box5)
+                .focused($focusedField, equals: .box5)
                 .disabled(stay4)
+            
+            // FIFTH ONE DONE
             
             TextField("", text: $text6)
                 .onSubmit {
                     counter = counter + 1
                     print(counter)
                     stay5 = true
-            
+                  //  focusedField = .box6
                 }
                 .frame(width: 370, height: 100)
                 .background(.red)
-                .focused($box6)
+          // .focused($focusedField, equals: .box1)
                 .disabled(stay5)
             
-            
+            // SIXTH ONE DONE
             
             
             
@@ -157,6 +175,11 @@ struct ContentView: View {
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
+        .onTapGesture {
+            focusedField = .clickOff
+            print("wasssup")
+        }
+        .focused($focusedField, equals: .clickOff)
     }
     
 }
