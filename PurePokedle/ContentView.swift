@@ -43,7 +43,23 @@ struct ContentView: View {
     @State var stay4 = true
     @State var stay5 = true
     
-    @State var pokemon = PokemonClass()
+    var pokemon = PokemonClass()
+
+   @State var pokemonName = ""
+  
+    
+    
+    @FocusState var box1
+    @FocusState var box2
+    @FocusState var box3
+    @FocusState var box4
+    @FocusState var box5
+    @FocusState var box6
+    
+    
+    @FocusState private var focusedField
+    
+    
     
     
     var body: some View {
