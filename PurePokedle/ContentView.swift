@@ -10,15 +10,8 @@ import SwiftUI
 
 struct ContentView: View {
     
-    @State var text = ""
-    @State var text2 = ""
-    @State var text3 = ""
-    @State var text4 = ""
-    @State var text5 = ""
-    @State var text6 = ""
     
-    @State var counter = 0
-    
+   
     
     // I got this from stackoverflow and the ai that shows up when you make a google search. I am not usuing it in the exact intended way but it will work for my purpouses.
     enum NextBox: Hashable {
@@ -35,7 +28,6 @@ struct ContentView: View {
     
     
     @State var stay = false
- 
     @State var stay1 = true
     @State var stay2 = true
     @State var stay3 = true
@@ -48,6 +40,7 @@ struct ContentView: View {
   
     
     
+
     @FocusState var box1
     @FocusState var box2
     @FocusState var box3
@@ -57,12 +50,16 @@ struct ContentView: View {
     
     
     @FocusState private var focusedField: NextBox?
+
+   
+ main
     
     
     
     
     var body: some View {
         VStack {
+
           
             //// FIRST ONE
             TextField(text, text: $text)
@@ -166,22 +163,177 @@ struct ContentView: View {
             // SIXTH ONE DONE
             
             
+=======
+            HStack{
+                ForEach(text.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text[index])
+                        .focused($focusPos, equals: index)
+                        .onSubmit {
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+            HStack{
+                ForEach(text2.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text2[index])
+                        .onSubmit {
+                            textb2[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+            HStack{
+                ForEach(text3.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text3[index])
+                        .onSubmit {
+                            textb3[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+            HStack{
+                ForEach(text4.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text4[index])
+                        .onSubmit {
+                            textb4[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+            HStack{
+                ForEach(text5.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text5[index])
+                        .onSubmit {
+                            textb5[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+            HStack{
+                ForEach(text6.enumerated(), id: \.element)
+                {index, texts in TextField("", text: $text6[index])
+                        .onSubmit {
+                            textb6[index] = true
+                        }
+                        .containerRelativeFrame(.horizontal) {
+                            width, _ in width/16
+                        }
+                        .containerRelativeFrame(.vertical) {
+                            height, _ in height/10
+                        }
+                        .background(.red)
+                        .disabled(stay)
+                }
+            }
+>>>>>>> main
             
         }
-        .onAppear(){
-         pokemon.grabPokemon()
-            pokemonName = pokemon.name
-             print(pokemonName) 
+        .padding(10)
+        .onAppear()
+        {
+            pokemon.grabPokemon()
+            for letter in pokemon.name
+            {
+                name.append(String(letter))
+            }
+            while name.count < 12
+            {
+                name.append("")
+            }
+            print(name)
+        }
+        .alert("You Win", isPresented: $right)
+        {
+            Text("Congrats, You guessed \(pokemon.name) Correctly!")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
+        
+        .alert("You Lose", isPresented: $done)
+        {
+            Text("I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time")
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.black)
+<<<<<<< HEAD
         .onTapGesture {
             focusedField = .clickOff
             print("wasssup")
         }
         .focused($focusedField, equals: .clickOff)
+=======
+        
     }
-    
+    func isGuess6(counted: Int) -> Bool
+    {
+        if(counted == 6)
+        {
+            return true
+        }
+        else
+        {
+            return false
+        }
+    }
+    func toString(splitup: [String]) -> String
+    {
+        var ans = ""
+        for letters in splitup
+        {
+            ans += letters
+        }
+        return ans
+    }
+    func allFin(boolAr: [Bool]) -> Bool
+    {
+        var f = true
+        for b in boolAr
+        {
+            f = b && f
+        }
+        return f
+    }
+    func isRight(guess: String,pokemon: String) -> Bool
+    {
+        
+        return false
+>>>>>>> main
+    }
 }
 #Preview {
     ContentView()
