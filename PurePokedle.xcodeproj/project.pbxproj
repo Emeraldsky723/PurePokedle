@@ -6,13 +6,33 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		1D8AB6B830D0491000B795D3 /* Pokemon Solid.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D8AB6B730D0491000B795D3 /* Pokemon Solid.ttf */; };
+		1D8AB6BA30D0491400B795D3 /* Pokemon Hollow.ttf in Resources */ = {isa = PBXBuildFile; fileRef = 1D8AB6B930D0491400B795D3 /* Pokemon Hollow.ttf */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXFileReference section */
 		1D0AEEC630C787BE00DEBD39 /* PurePokedle.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = PurePokedle.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		1D8AB6B730D0491000B795D3 /* Pokemon Solid.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Solid.ttf"; sourceTree = "<group>"; };
+		1D8AB6B930D0491400B795D3 /* Pokemon Hollow.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pokemon Hollow.ttf"; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
+		1D8AB6BC30D0492700B795D3 /* Exceptions for "PurePokedle" folder in "PurePokedle" target */ = {
+			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
+			membershipExceptions = (
+				Info.plist,
+			);
+			target = 1D0AEEC530C787BE00DEBD39 /* PurePokedle */;
+		};
+/* End PBXFileSystemSynchronizedBuildFileExceptionSet section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
 		1D0AEEC830C787BE00DEBD39 /* PurePokedle */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
+			exceptions = (
+				1D8AB6BC30D0492700B795D3 /* Exceptions for "PurePokedle" folder in "PurePokedle" target */,
+			);
 			path = PurePokedle;
 			sourceTree = "<group>";
 		};
@@ -33,6 +53,8 @@
 			isa = PBXGroup;
 			children = (
 				1D0AEEC830C787BE00DEBD39 /* PurePokedle */,
+				1D8AB6B730D0491000B795D3 /* Pokemon Solid.ttf */,
+				1D8AB6B930D0491400B795D3 /* Pokemon Hollow.ttf */,
 				1D0AEEC730C787BE00DEBD39 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -109,6 +131,8 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				1D8AB6BA30D0491400B795D3 /* Pokemon Hollow.ttf in Resources */,
+				1D8AB6B830D0491000B795D3 /* Pokemon Solid.ttf in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -256,6 +280,7 @@
 				DEVELOPMENT_TEAM = N78XPF4JR8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PurePokedle/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -288,6 +313,7 @@
 				DEVELOPMENT_TEAM = N78XPF4JR8;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = PurePokedle/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
