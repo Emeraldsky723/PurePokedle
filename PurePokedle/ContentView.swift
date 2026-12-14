@@ -56,7 +56,23 @@ struct ContentView: View {
                 ForEach(text.enumerated(), id: \.element)
                 {index, texts in TextField("", text: $text[index])
                         .focused($focusfield, equals: index)
+                        .onKeyPress(.delete)
+                        {
+                            if(text[index].count == 0)
+                            {
+                                focusfield! -= 1
+                            }
+                            return .handled
+                        }
+                        .onChange(of: text[index])
+                        {
+                            if(text[index].count == 1)
+                            {
+                                
+                            }
+                        }
                         .onSubmit {
+                            
                         }
                         .containerRelativeFrame(.horizontal) {
                             width, _ in width/16
@@ -212,6 +228,18 @@ struct ContentView: View {
     {
         
         return false
+    }
+    func split(guess: String) -> [String]
+    {
+        var ans: [String] = Array(repeating: "", count: 12)
+        for i in 0...11
+        {
+            for letter in guess
+            {
+                ans[i] = String(letter)
+            }
+        }
+        return ans
     }
 }
 #Preview {
