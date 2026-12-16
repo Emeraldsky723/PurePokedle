@@ -21,6 +21,7 @@ struct ContentView: View {
                         .bold()
                         .foregroundStyle(.blue)
                 }
+
                 Spacer()
                 NavigationLink{
                     GameView()

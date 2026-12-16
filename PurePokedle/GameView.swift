@@ -75,6 +75,7 @@ struct GameView: View {
     @FocusState private var focusedField: NextBox?
 
     var body: some View {
+        NavigationStack{
         VStack {
             
             //// FIRST ONE
@@ -82,14 +83,20 @@ struct GameView: View {
             
             ZStack {
                 
-                TextField(text, text: $text)
+                Rectangle()
+                    .frame(width: 370, height: 100)
+                
+                TextField("input here", text: $text)
                     .onSubmit {
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text)
                         print(guessSubmitterInpu)
                         
                         array = splitItUp(guess: guessSubmitterInpu)
+                        print(getYellow(splitUpGuess: array, splitUpAnswer: name))
                         
+                        
+                        right = isRight(splitUpGuess: array, splitUpAnswer: name)
                         
                         
                         guessSubmitterInput = getGreens(
@@ -112,8 +119,8 @@ struct GameView: View {
                         text = ""
                         
                     }
-                    .frame(width: 370, height: 100)
-                    .background(.red)
+                   // .textFieldStyle(.roundedBorder)
+                    .tint(.black)
                     .focused($focusedField, equals: .box1)
                 //   .disabled(stay)
                 
@@ -152,43 +159,43 @@ struct GameView: View {
             
             // FIRST ONE END
             ZStack{
-            TextField("", text: $text2)
-                .onSubmit {
-                    
-                    
-                    
-                    
-                    var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
-                    print(guessSubmitterInpu)
-                    
-                    array2 = splitItUp(guess: guessSubmitterInpu)
-                    
-                    
-                    
-                    guessSubmitterInput2 = getGreens(
-                        splitUpGuess: array2,
-                        splitUpAnswer: name
-                    )
-                    
-                    
-                    
-                    
-                    
-                    counter = counter + 1
-                    print(counter)
-                    stay1 = true
-                    stay2 = false
-                    focusedField = .box3
-                    
-                    text2H = text2
-                    text2 = ""
-                    
-                    
-                }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .focused($focusedField, equals: .box2)
-            //  .disabled(stay1)
+                TextField("", text: $text2)
+                    .onSubmit {
+                        
+                        
+                        
+                        
+                        var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
+                        print(guessSubmitterInpu)
+                        
+                        array2 = splitItUp(guess: guessSubmitterInpu)
+                        
+                        right = isRight(splitUpGuess: array2, splitUpAnswer: name)
+                        
+                        guessSubmitterInput2 = getGreens(
+                            splitUpGuess: array2,
+                            splitUpAnswer: name
+                        )
+                        
+                        
+                        
+                        
+                        
+                        counter = counter + 1
+                        print(counter)
+                        stay1 = true
+                        stay2 = false
+                        focusedField = .box3
+                        
+                        text2H = text2
+                        text2 = ""
+                        
+                        
+                    }
+                    .frame(width: 370, height: 100)
+                   // .background(.red)
+                    .focused($focusedField, equals: .box2)
+                //  .disabled(stay1)
                 HStack{
                     
                     ForEach(0..<text2H.count, id: \.self) { i in
@@ -218,8 +225,8 @@ struct GameView: View {
                         
                     }
                 }
-            
-        }
+                
+            }
             // SECOND ONE END
             ZStack{
                 TextField("", text: $text3)
@@ -231,7 +238,7 @@ struct GameView: View {
                         
                         array3 = splitItUp(guess: guessSubmitterInpu)
                         
-                        
+                        right = isRight(splitUpGuess: array3, splitUpAnswer: name)
                         
                         guessSubmitterInput3 = getGreens(
                             splitUpGuess: array3,
@@ -257,7 +264,7 @@ struct GameView: View {
                         
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                  //  .background(.red)
                     .focused($focusedField, equals: .box3)
                 //  .disabled(stay2)
                 HStack{
@@ -301,7 +308,7 @@ struct GameView: View {
                         
                         array4 = splitItUp(guess: guessSubmitterInpu)
                         
-                        
+                        right = isRight(splitUpGuess: array4, splitUpAnswer: name)
                         
                         guessSubmitterInput4 = getGreens(
                             splitUpGuess: array4,
@@ -324,7 +331,7 @@ struct GameView: View {
                         
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+               //     .background(.red)
                     .focused($focusedField, equals: .box4)
                 // .disabled(stay3)
                 HStack{
@@ -368,7 +375,7 @@ struct GameView: View {
                         
                         array5 = splitItUp(guess: guessSubmitterInpu)
                         
-                        
+                        right = isRight(splitUpGuess: array5, splitUpAnswer: name)
                         
                         guessSubmitterInput5 = getGreens(
                             splitUpGuess: array5,
@@ -393,7 +400,7 @@ struct GameView: View {
                         
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                 //   .background(.red)
                     .focused($focusedField, equals: .box5)
                 //  .disabled(stay4)
                 
@@ -439,7 +446,7 @@ struct GameView: View {
                         
                         array6 = splitItUp(guess: guessSubmitterInpu)
                         
-                        
+                        right = isRight(splitUpGuess: array6, splitUpAnswer: name)
                         
                         guessSubmitterInput6 = getGreens(
                             splitUpGuess: array6,
@@ -462,9 +469,17 @@ struct GameView: View {
                         text6 = ""
                         
                         
+                        if counter == 6
+                        {
+                            
+                            done = true
+                        }
+                        
+                        
+                        
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                //    .background(.red)
                 // .focused($focusedField, equals: .box1)
                 //   .disabled(stay5)
                 HStack{
@@ -510,19 +525,31 @@ struct GameView: View {
             }
             print(name)
         }
-        .alert("You Win", isPresented: $right) {
-            Text("Congrats, You guessed \(pokemon.name) Correctly!")
+        
+        
+        .alert("Congrats, You guessed \(pokemon.name) Correctly!", isPresented: $right) {
+            Button("Ok"){
+                right = false
+            }
+            Button("New Game"){
+                right = false
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(.rotom)
+        
+        .alert("I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time", isPresented: $done) {
+            Button("Ok"){
+                done = false
+                
+            }
+            
+            
+            
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.black)
-
-        .alert("You Lose", isPresented: $done) {
-            Text(
-                "I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time"
-            )
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+    }
     }
 
     func toString(splitup: [String]) -> String {
@@ -532,6 +559,30 @@ struct GameView: View {
         }
         return ans
     }
+    
+    
+    func isRight(splitUpGuess: [String], splitUpAnswer: [String]) -> Bool {
+        
+        var i = 0
+        var correct = true
+        
+        while(i < 12){
+            
+            if(splitUpGuess[i] != splitUpAnswer[i]){
+                correct = false
+            }
+            
+            i+=1
+        }
+        
+        
+        
+        return correct
+        
+    }
+    
+    
+    
 
     func getGreens(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int] {
 
@@ -547,6 +598,69 @@ struct GameView: View {
         return (holder)
 
     }
+    
+    // YELLOWS
+    func getYellow(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int]
+    {
+        
+        
+        
+        var greens: [Int] = getGreens(splitUpGuess: splitUpGuess, splitUpAnswer: splitUpAnswer)
+        
+        
+        var yellows: [Int] = []
+        
+        var changer: [String]  = splitUpGuess
+        
+        
+        for i in 0..<changer.count{
+            
+            for j in 0..<splitUpAnswer.count{
+                
+                if ((changer[i] == splitUpAnswer[j]) && (i != j)){
+                    yellows.append(i)
+               
+                }
+            }
+        }
+        
+        
+        
+        
+        
+//        for i in 0..<changer.count{
+//            
+//            for j in 0..<splitUpAnswer.count{
+//                
+//                if ((changer[i] == splitUpAnswer[j]) && (i != j)){
+//                    changer.remove(at: i)
+//                    yellows.append(i)
+//                }
+//                
+//                for k in 0..<yellows.count{
+//                    
+//                    for j in 0..<greens.count{
+//                        
+//                        if yellows[k] != greens[j]{
+//                            yellows.remove(at: k)
+//                        }
+//                        
+//                    }
+//                    
+//                    
+//                }
+//                
+//            }
+//            
+//            
+//            
+//        }
+        
+        return yellows
+        
+    }
+    
+    // END YELLOWS
     
     
     func checkForGreen(list: [Int], i: Int) -> Bool
@@ -564,6 +678,11 @@ struct GameView: View {
         
         return checker
     }
+    
+    
+    
+    
+    
     
 
     func addBlanks(guessOrAnswer: String) -> String {
@@ -602,10 +721,10 @@ struct GameView: View {
         }
         return f
     }
-    func isRight(guess: String, pokemon: String) -> Bool {
-
-        return false
-    }
+//    func isRight(guess: String, pokemon: String) -> Bool {
+//
+//        return false
+//    }
     func split(guess: String) -> [String]
     {
         var ans: [String] = Array(repeating: "", count: 12)
