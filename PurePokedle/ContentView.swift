@@ -50,7 +50,7 @@ struct ContentView: View {
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding()
-            .background(.rotomBlue)
+            .background(.rotom)
         }
         
     }
