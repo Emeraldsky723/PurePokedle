@@ -5,39 +5,48 @@
 //  Created by SCOTT LOZOYA on 12/11/26.
 //
 
+import SwiftData
 import SwiftUI
 
 struct GameView: View {
+    
+    
+    @Environment(\.modelContext) var context
+    @State var games: [gameSaverClass]
+    
     @State var text = ""
     @State var text2 = ""
     @State var text3 = ""
     @State var text4 = ""
     @State var text5 = ""
     @State var text6 = ""
-
     @State var textH = ""
+    
+    @State var inputPrompter = "Place your answer here"
+    @State var inputPrompter2 = ""
+    @State var inputPrompter3 = ""
+    @State var inputPrompter4 = ""
+    @State var inputPrompter5 = ""
+    @State var inputPrompter6 = ""
+    
     @State var text2H = ""
     @State var text3H = ""
     @State var text4H = ""
     @State var text5H = ""
     @State var text6H = ""
-
     @State var counter = 0
-
     @State var guessSubmitterInput: [Int] = []
     @State var guessSubmitterInput2: [Int] = []
     @State var guessSubmitterInput3: [Int] = []
     @State var guessSubmitterInput4: [Int] = []
     @State var guessSubmitterInput5: [Int] = []
     @State var guessSubmitterInput6: [Int] = []
-
     @State var array: [String] = []
     @State var array2: [String] = []
     @State var array3: [String] = []
     @State var array4: [String] = []
     @State var array5: [String] = []
     @State var array6: [String] = []
-
     // I got this from stackoverflow and the ai that shows up when you make a google search. I am not usuing it in the exact intended way but it will work for my purpouses.
     enum NextBox: Hashable {
         case box1
@@ -47,139 +56,181 @@ struct GameView: View {
         case box5
         case box6
         case clickOff
-
     }
-
+    
     @State var right = false
     @State var done = false
     @State var name: [String] = []
-
     @State var stay = false
     @State var stay1 = true
     @State var stay2 = true
     @State var stay3 = true
     @State var stay4 = true
     @State var stay5 = true
-
     var pokemon = PokemonClass()
-
     @State var pokemonName = ""
-
     @FocusState var box1
     @FocusState var box2
     @FocusState var box3
     @FocusState var box4
     @FocusState var box5
     @FocusState var box6
-
     @FocusState private var focusedField: NextBox?
-
+    @State var average = " "
+    
+    
+    
     var body: some View {
-        NavigationStack{
-        VStack {
-            
-            //// FIRST ONE
-            
-            
-            ZStack {
+        ZStack{
+           
+                 
                 
-                Rectangle()
-                    .frame(width: 370, height: 100)
+            
+            
+            VStack {
                 
-                TextField("input here", text: $text)
-                    .onSubmit {
-                        
-                        var guessSubmitterInpu = addBlanks(guessOrAnswer: text)
-                        print(guessSubmitterInpu)
-                        
-                        array = splitItUp(guess: guessSubmitterInpu)
-                        print(getYellow(splitUpGuess: array, splitUpAnswer: name))
-                        
-                        
-                        right = isRight(splitUpGuess: array, splitUpAnswer: name)
-                        
-                        
-                        guessSubmitterInput = getGreens(
-                            splitUpGuess: array,
-                            splitUpAnswer: name
-                        )
-                        
-                        
-                        
-                        counter = counter + 1
-                        
-                        stay = true
-                        stay1 = false
-                        
-                        print(stay1)
-                        
-                        focusedField = .box2
-                        
-                        textH = text
-                        text = ""
+                ZStack{
+                    
+                    
+                    
+                    
+                    RoundedRectangle(cornerRadius: 20)
+                        .foregroundStyle(.orange)
+                        .onAppear(){
+                            
+                            if(games.count != 0){
+                                var totalGuesses = 0
+                                
+                                for i in 0..<games.count{
+                                    totalGuesses+=games[i].num
+                                    print(games[i].num)
+                                }
+                                
+                                average = String(totalGuesses/games.count)
+                            }
+                            else{
+                                average = "0"
+                            }
+                            
+                        }
+                    HStack{
+                        Text("Average number of guesses including last session: ")
+                            .font(.system(size: 15))
+                        Text("\(average)")
+                            .font(.system(size: 15))
+                    }
+                }
+                
+                
+                
+                //// FIRST ONE
+                HStack{
+                    if(box1){
+                  // this is the place from the commit message !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+            
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
+                        Spacer()
                         
                     }
-                   // .textFieldStyle(.roundedBorder)
-                    .tint(.black)
-                    .focused($focusedField, equals: .box1)
-                //   .disabled(stay)
-                
-                HStack{
                     
-                    ForEach(0..<textH.count, id: \.self) { i in
-                        
-                        
-                        
-                        if checkForGreen(list: guessSubmitterInput, i: i) {
+                    
+                    
+                    
+                ZStack {
+                    TextField(inputPrompter, text: $text)
+                        .onSubmit {
                             
-                            Text(array[i])
-                                .background(.green)
+                            inputPrompter = ""
+                            inputPrompter2 = "Input next guess here"
+                            //                    .padding()
+                            //                       .background(Color.rotomBlue.opacity(1), in: RoundedRectangle(cornerRadius: 10))
+                            //                    .font(.system(size: 40))
                             
+                            var guessSubmitterInpu = addBlanks(guessOrAnswer: text)
+                            print(guessSubmitterInpu)
+                            
+                            array = splitItUp(guess: guessSubmitterInpu)
+                            
+                            right = isRight(
+                                splitUpGuess: array,
+                                splitUpAnswer: name
+                            )
+                            
+                            guessSubmitterInput = getGreens(
+                                splitUpGuess: array,
+                                splitUpAnswer: name
+                            )
+                            
+                            counter = counter + 1
+                            
+                            stay = true
+                            stay1 = false
+                            
+                            print(stay1)
+                            
+                            focusedField = .box2
+                            
+                            textH = text
+                            text = ""
                             
                         }
-                        else{
-                            Text(array[i])
-                                .background(.gray)
+                    
+                        .frame(width: 370, height: 100)
+                        .background(.rotomBlue)
+                        .focused($box1)
+                        .disabled(stay)
+                    
+                    HStack {
+                        
+                        ForEach(0..<textH.count, id: \.self) { i in
+                            
+                            if checkForGreen(list: guessSubmitterInput, i: i) {
+                                
+                                Text(array[i])
+                                    .background(.green)
+                                
+                            } else {
+                                Text(array[i])
+                                    .background(.gray)
+                            }
+                            
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                     }
                 }
             }
             
-            
-            
             // FIRST ONE END
-            ZStack{
-                TextField("", text: $text2)
+            ZStack {
+                TextField(inputPrompter2, text: $text2)
                     .onSubmit {
                         
-                        
-                        
+                        inputPrompter2 = ""
+                        inputPrompter3 = "Input second guess here!"
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
                         print(guessSubmitterInpu)
                         
                         array2 = splitItUp(guess: guessSubmitterInpu)
                         
-                        right = isRight(splitUpGuess: array2, splitUpAnswer: name)
+                        right = isRight(
+                            splitUpGuess: array2,
+                            splitUpAnswer: name
+                        )
                         
                         guessSubmitterInput2 = getGreens(
                             splitUpGuess: array2,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
                         
                         counter = counter + 1
                         print(counter)
@@ -190,67 +241,52 @@ struct GameView: View {
                         text2H = text2
                         text2 = ""
                         
-                        
                     }
+                
                     .frame(width: 370, height: 100)
-                   // .background(.red)
-                    .focused($focusedField, equals: .box2)
-                //  .disabled(stay1)
-                HStack{
+                    .background(.rotomBlue)
+                    .focused($box2)
+                    .disabled(stay1)
+                HStack {
                     
                     ForEach(0..<text2H.count, id: \.self) { i in
-                        
-                        
                         
                         if checkForGreen(list: guessSubmitterInput2, i: i) {
                             
                             Text(array2[i])
                                 .background(.green)
                             
-                            
-                        }
-                        else{
+                        } else {
                             Text(array2[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                     }
                 }
                 
             }
             // SECOND ONE END
-            ZStack{
-                TextField("", text: $text3)
+            ZStack {
+                TextField(inputPrompter3, text: $text3)
                     .onSubmit {
                         
+                        inputPrompter3 = ""
+                        inputPrompter4 = "Input second guess here!"
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text3)
                         print(guessSubmitterInpu)
                         
                         array3 = splitItUp(guess: guessSubmitterInpu)
                         
-                        right = isRight(splitUpGuess: array3, splitUpAnswer: name)
+                        right = isRight(
+                            splitUpGuess: array3,
+                            splitUpAnswer: name
+                        )
                         
                         guessSubmitterInput3 = getGreens(
                             splitUpGuess: array3,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                         counter = counter + 1
                         print(counter)
@@ -261,63 +297,55 @@ struct GameView: View {
                         text3H = text3
                         text3 = ""
                         
-                        
                     }
+                
                     .frame(width: 370, height: 100)
-                  //  .background(.red)
-                    .focused($focusedField, equals: .box3)
-                //  .disabled(stay2)
-                HStack{
+                    .background(.rotomBlue)
+                    .focused($box3)
+                    .disabled(stay2)
+                HStack {
                     
                     ForEach(0..<text3H.count, id: \.self) { i in
-                        
-                        
                         
                         if checkForGreen(list: guessSubmitterInput3, i: i) {
                             
                             Text(array3[i])
                                 .background(.green)
+                                .multilineTextAlignment(.trailing)
                             
-                            
-                        }
-                        else{
+                        } else {
                             Text(array3[i])
                                 .background(.gray)
+                                .multilineTextAlignment(.trailing)
                         }
                         
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                     }
+                    
                 }
             }
             // THIRD ONE END
-            ZStack{
-                TextField("", text: $text4)
+            ZStack {
+                
+                TextField(inputPrompter4, text: $text4)
                     .onSubmit {
                         
+                        inputPrompter4 = ""
+                        inputPrompter5 = "Input second guess here!"
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text4)
                         print(guessSubmitterInpu)
                         
                         array4 = splitItUp(guess: guessSubmitterInpu)
                         
-                        right = isRight(splitUpGuess: array4, splitUpAnswer: name)
+                        right = isRight(
+                            splitUpGuess: array4,
+                            splitUpAnswer: name
+                        )
                         
                         guessSubmitterInput4 = getGreens(
                             splitUpGuess: array4,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
                         
                         counter = counter + 1
                         print(counter)
@@ -328,66 +356,51 @@ struct GameView: View {
                         text4H = text4
                         text4 = ""
                         
-                        
                     }
+                
                     .frame(width: 370, height: 100)
-               //     .background(.red)
-                    .focused($focusedField, equals: .box4)
-                // .disabled(stay3)
-                HStack{
+                    .background(.rotomBlue)
+                    .focused($box4)
+                    .disabled(stay3)
+                HStack {
                     
                     ForEach(0..<text4H.count, id: \.self) { i in
-                        
-                        
                         
                         if checkForGreen(list: guessSubmitterInput4, i: i) {
                             
                             Text(array4[i])
                                 .background(.green)
                             
-                            
-                        }
-                        else{
+                        } else {
                             Text(array4[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                     }
                 }
             }
             // FOURTH ONE DONE
-            ZStack{
-                TextField("", text: $text5)
+            ZStack {
+                TextField(inputPrompter5, text: $text5)
                     .onSubmit {
                         
+                        inputPrompter5 = ""
+                        inputPrompter6 = "Input second guess here!"
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text5)
                         print(guessSubmitterInpu)
                         
                         array5 = splitItUp(guess: guessSubmitterInpu)
                         
-                        right = isRight(splitUpGuess: array5, splitUpAnswer: name)
+                        right = isRight(
+                            splitUpGuess: array5,
+                            splitUpAnswer: name
+                        )
                         
                         guessSubmitterInput5 = getGreens(
                             splitUpGuess: array5,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                         counter = counter + 1
                         print(counter)
@@ -397,68 +410,51 @@ struct GameView: View {
                         text5H = text5
                         text5 = ""
                         
-                        
                     }
-                    .frame(width: 370, height: 100)
-                 //   .background(.red)
-                    .focused($focusedField, equals: .box5)
-                //  .disabled(stay4)
                 
-                HStack{
+                    .frame(width: 370, height: 100)
+                    .background(.rotomBlue)
+                    .focused($box5)
+                    .disabled(stay4)
+                
+                HStack {
                     
                     ForEach(0..<text5H.count, id: \.self) { i in
-                        
-                        
                         
                         if checkForGreen(list: guessSubmitterInput5, i: i) {
                             
                             Text(array5[i])
                                 .background(.green)
                             
-                            
-                        }
-                        else{
+                        } else {
                             Text(array5[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                     }
                 }
             }
             // FIFTH ONE DONE
-            ZStack{
-                TextField("", text: $text6)
+            ZStack {
+                TextField(inputPrompter6, text: $text6)
                     .onSubmit {
                         
-                        
+                        inputPrompter6 = ""
                         
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text6)
                         print(guessSubmitterInpu)
                         
                         array6 = splitItUp(guess: guessSubmitterInpu)
                         
-                        right = isRight(splitUpGuess: array6, splitUpAnswer: name)
+                        right = isRight(
+                            splitUpGuess: array6,
+                            splitUpAnswer: name
+                        )
                         
                         guessSubmitterInput6 = getGreens(
                             splitUpGuess: array6,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                         counter = counter + 1
                         print(counter)
@@ -468,46 +464,30 @@ struct GameView: View {
                         text6H = text6
                         text6 = ""
                         
-                        
-                        if counter == 6
-                        {
+                        if counter == 6 {
                             
                             done = true
                         }
                         
-                        
-                        
                     }
+                
                     .frame(width: 370, height: 100)
-                //    .background(.red)
-                // .focused($focusedField, equals: .box1)
-                //   .disabled(stay5)
-                HStack{
+                    .background(.rotomBlue)
+                    .focused($box6)
+                    .disabled(stay5)
+                HStack {
                     
                     ForEach(0..<text6H.count, id: \.self) { i in
-                        
-                        
                         
                         if checkForGreen(list: guessSubmitterInput6, i: i) {
                             
                             Text(array6[i])
                                 .background(.green)
                             
-                            
-                        }
-                        else{
+                        } else {
                             Text(array6[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
                         
                     }
                 }
@@ -526,219 +506,362 @@ struct GameView: View {
             print(name)
         }
         
-        
-        .alert("Congrats, You guessed \(pokemon.name) Correctly!", isPresented: $right) {
-            Button("Ok"){
+        .alert(
+            "Congrats, You guessed \(pokemon.name) Correctly!",
+            isPresented: $right
+        ) {
+            Button("Ok") {
+                
+                context.insert(gameSaverClass(num: counter, win: true))
+                try? context.save()
+                average = ""
+                if(games.count != 0){
+             
+                    
+                    var totalGuesses = 0
+                    
+                    for i in 0..<games.count{
+                        totalGuesses+=games[i].num
+                        print(games[i].num)
+                    }
+                    
+                    average = String(totalGuesses/games.count)
+                }
+                else{
+                    average = "0"
+                }
+                
+                
+                
+                
                 right = false
+                
+                textH = ""
+                
+                text2H = ""
+                text3H = ""
+                text4H = ""
+                text5H = ""
+                text6H = ""
+                counter = 0
+                guessSubmitterInput = []
+                guessSubmitterInput2 = []
+                guessSubmitterInput3 = []
+                guessSubmitterInput4 = []
+                guessSubmitterInput5 = []
+                guessSubmitterInput6 = []
+                stay = false
+                stay1 = true
+                stay2 = true
+                stay3 = true
+                stay4 = true
+                stay5 = true
+                
+                inputPrompter = "Place your answer here"
+                inputPrompter2 = ""
+                pokemon.grabPokemon()
+                
+                name = []
+                for letter in pokemon.name {
+                    name.append(String(letter))
+                }
+                while name.count < 12 {
+                    name.append(" ")
+                }
+                print(name)
+                
+                
             }
-            Button("New Game"){
+            Button("New Game") {
+                
+                context.insert(gameSaverClass(num: counter, win: true))
+                try? context.save()
+                
+                average = ""
+                if(games.count != 0){
+                  
+                    
+                    var totalGuesses = 0
+                    
+                    for i in 0..<games.count{
+                        totalGuesses+=games[i].num
+                        print(games[i].num)
+                    }
+                    
+                    average = String(totalGuesses/games.count)
+                }
+                else{
+                    average = "0"
+                }
+                
                 right = false
+                
+                textH = ""
+                
+                text2H = ""
+                text3H = ""
+                text4H = ""
+                text5H = ""
+                text6H = ""
+                counter = 0
+                guessSubmitterInput = []
+                guessSubmitterInput2 = []
+                guessSubmitterInput3 = []
+                guessSubmitterInput4 = []
+                guessSubmitterInput5 = []
+                guessSubmitterInput6 = []
+                stay = false
+                stay1 = true
+                stay2 = true
+                stay3 = true
+                stay4 = true
+                stay5 = true
+                
+                inputPrompter = "Place your answer here"
+                inputPrompter2 = ""
+                pokemon.grabPokemon()
+                
+                name = []
+                for letter in pokemon.name {
+                    name.append(String(letter))
+                }
+                while name.count < 12 {
+                    name.append(" ")
+                }
+                print(name)
+                
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(.rotom)
         
-        .alert("I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time", isPresented: $done) {
-            Button("Ok"){
-                done = false
+        .alert(
+            "I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time",
+            isPresented: $done
+        ) {
+            Button("Ok") {
                 
-            }
-            
-            
-            
-        }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
-    }
-    }
-
-    func toString(splitup: [String]) -> String {
-        var ans = ""
-        for letters in splitup {
-            ans += letters
-        }
-        return ans
-    }
-    
-    
-    func isRight(splitUpGuess: [String], splitUpAnswer: [String]) -> Bool {
-        
-        var i = 0
-        var correct = true
-        
-        while(i < 12){
-            
-            if(splitUpGuess[i] != splitUpAnswer[i]){
-                correct = false
-            }
-            
-            i+=1
-        }
-        
-        
-        
-        return correct
-        
-    }
-    
-    
-    
-
-    func getGreens(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int] {
-
-        var holder: [Int] = []
-        for i in 0..<splitUpAnswer.count {
-
-            if (splitUpGuess[i] == splitUpAnswer[i]) && splitUpAnswer[i] != " "
-            {
-                holder.append(i)
-            }
-        }
-
-        return (holder)
-
-    }
-    
-    // YELLOWS
-    func getYellow(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int]
-    {
-        
-        
-        
-        var greens: [Int] = getGreens(splitUpGuess: splitUpGuess, splitUpAnswer: splitUpAnswer)
-        
-        
-        var yellows: [Int] = []
-        
-        var changer: [String]  = splitUpGuess
-        
-        
-        for i in 0..<changer.count{
-            
-            for j in 0..<splitUpAnswer.count{
+                context.insert(gameSaverClass(num: counter, win: false))
+                try? context.save()
                 
-                if ((changer[i] == splitUpAnswer[j]) && (i != j)){
-                    yellows.append(i)
-               
+                average = ""
+                if(games.count != 0){
+              
+                    
+                    var totalGuesses = 0
+                    
+                    for i in 0..<games.count{
+                        totalGuesses+=games[i].num
+                        print(games[i].num)
+                    }
+                    
+                    average = String(totalGuesses/games.count)
                 }
+                else{
+                    average = "0"
+                }
+                
+                right = false
+                
+                textH = ""
+                
+                text2H = ""
+                text3H = ""
+                text4H = ""
+                text5H = ""
+                text6H = ""
+                counter = 0
+                guessSubmitterInput = []
+                guessSubmitterInput2 = []
+                guessSubmitterInput3 = []
+                guessSubmitterInput4 = []
+                guessSubmitterInput5 = []
+                guessSubmitterInput6 = []
+                stay = false
+                stay1 = true
+                stay2 = true
+                stay3 = true
+                stay4 = true
+                stay5 = true
+                
+                inputPrompter = "Place your answer here"
+                
+                pokemon.grabPokemon()
+                
+                name = []
+                for letter in pokemon.name {
+                    name.append(String(letter))
+                }
+                while name.count < 12 {
+                    name.append(" ")
+                }
+                print(name)
+                
+                
             }
-        }
-        
-        
-        
-        
-        
-//        for i in 0..<changer.count{
-//            
-//            for j in 0..<splitUpAnswer.count{
-//                
-//                if ((changer[i] == splitUpAnswer[j]) && (i != j)){
-//                    changer.remove(at: i)
-//                    yellows.append(i)
-//                }
-//                
-//                for k in 0..<yellows.count{
-//                    
-//                    for j in 0..<greens.count{
-//                        
-//                        if yellows[k] != greens[j]{
-//                            yellows.remove(at: k)
-//                        }
-//                        
-//                    }
-//                    
-//                    
-//                }
-//                
-//            }
-//            
-//            
-//            
-//        }
-        
-        return yellows
-        
-    }
-    
-    // END YELLOWS
-    
-    
-    func checkForGreen(list: [Int], i: Int) -> Bool
-    {
-        var checker = false
-        
-        for j in 0..<list.count
-        {
-            if i == list[j]{
-                checker = true
+            Button("New Game") {
+                
+                
+                context.insert(gameSaverClass(num: counter, win: false))
+                try? context.save()
+                average = ""
+                if(games.count != 0){
+                  
+                    
+                    var totalGuesses = 0
+                    
+                    for i in 0..<games.count{
+                        totalGuesses+=games[i].num
+                        print(games[i].num)
+                    }
+                    
+                    average = String(totalGuesses/games.count)
+                }
+                else{
+                    average = "0"
+                }
+                right = false
+                
+                textH = ""
+                
+                text2H = ""
+                text3H = ""
+                text4H = ""
+                text5H = ""
+                text6H = ""
+                counter = 0
+                guessSubmitterInput = []
+                guessSubmitterInput2 = []
+                guessSubmitterInput3 = []
+                guessSubmitterInput4 = []
+                guessSubmitterInput5 = []
+                guessSubmitterInput6 = []
+                stay = false
+                stay1 = true
+                stay2 = true
+                stay3 = true
+                stay4 = true
+                stay5 = true
+                
+                inputPrompter = "Place your answer here"
+                
+                pokemon.grabPokemon()
+                
+                name = []
+                for letter in pokemon.name {
+                    name.append(String(letter))
+                }
+                while name.count < 12 {
+                    name.append(" ")
+                }
+                print(name)
+                
             }
             
-            
         }
-        
-        return checker
+      .frame(maxWidth: .infinity, maxHeight: .infinity)
+      .onTapGesture {
+          box1 = false
+          box2 = false
+          box3 = false
+          box4 = false
+          box5 = false
+          box6 = false
+      }
     }
-    
-    
-    
-    
-    
-    
+}
+}
 
-    func addBlanks(guessOrAnswer: String) -> String {
-
-        var holder = guessOrAnswer
-
-        if guessOrAnswer.count < 12 {
-            for i in 0..<(12 - guessOrAnswer.count) {
-                holder = holder + " "
-            }
-
-        }
-
-        return holder
+func toString(splitup: [String]) -> String {
+    var ans = ""
+    for letters in splitup {
+        ans += letters
     }
+    return ans
+}
 
-    func splitItUp(guess: String) -> [String] {
+func isRight(splitUpGuess: [String], splitUpAnswer: [String]) -> Bool {
 
-        var retuerner: [String] = []
+    var i = 0
+    var correct = true
 
-        for letter in guess {
-            retuerner.append(String(letter))
+    while i < 12 {
+
+        if splitUpGuess[i] != splitUpAnswer[i] {
+            correct = false
         }
-        while retuerner.count < 12 {
-            retuerner.append(" ")
-        }
-        print(retuerner)
 
-        return (retuerner)
+        i += 1
     }
 
-    func allFin(boolAr: [Bool]) -> Bool {
-        var f = true
-        for b in boolAr {
-            f = b && f
+    return correct
+
+}
+
+func getGreens(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int] {
+    var holder: [Int] = []
+    for i in 0..<splitUpAnswer.count {
+        if (splitUpGuess[i] == splitUpAnswer[i]) && splitUpAnswer[i] != " " {
+            holder.append(i)
         }
-        return f
     }
+    return (holder)
+}
+
+func checkForGreen(list: [Int], i: Int) -> Bool {
+    var checker = false
+
+    for j in 0..<list.count {
+        if i == list[j] {
+            checker = true
+        }
+
+    }
+
+    return checker
+}
+
+func addBlanks(guessOrAnswer: String) -> String {
+    var holder = guessOrAnswer
+    if guessOrAnswer.count < 12 {
+        for i in 0..<(12 - guessOrAnswer.count) {
+            holder = holder + " "
+        }
+    }
+    return holder
+}
+func splitItUp(guess: String) -> [String] {
+    var retuerner: [String] = []
+    for letter in guess {
+        retuerner.append(String(letter))
+    }
+    while retuerner.count < 12 {
+        retuerner.append(" ")
+    }
+    print(retuerner)
+    return (retuerner)
+}
+func allFin(boolAr: [Bool]) -> Bool {
+    var f = true
+    for b in boolAr {
+        f = b && f
+    }
+    return f
+}
 //    func isRight(guess: String, pokemon: String) -> Bool {
 //
 //        return false
 //    }
-    func split(guess: String) -> [String]
-    {
-        var ans: [String] = Array(repeating: "", count: 12)
-        for i in 0...11
-        {
-            for letter in guess
-            {
-                ans[i] = String(letter)
-            }
+func split(guess: String) -> [String] {
+    var ans: [String] = Array(repeating: "", count: 12)
+    for i in 0...11 {
+        for letter in guess {
+            ans[i] = String(letter)
         }
-        return ans
     }
+    return ans
 }
-
-#Preview {
-    GameView()
-}
+//
+//#Preview {
+//    GameView()
+//}
