@@ -21,15 +21,32 @@ struct ContentView: View {
                         .bold()
                         .foregroundStyle(.blue)
                 }
-                Spacer()
+                
+                Image("pokeball")
+                    .resizable()
+                    .frame(maxWidth: 200, maxHeight: 200)
+                
+               // Spacer()
                 NavigationLink{
                     GameView()
                 }
                 label:{
-                    Text("Start a Game")
-                        .font(.custom("Pokemon Solid", size: 48))
+                    ZStack{
+                        Text("Start a Game")
+                            .font(.custom("Pokemon Solid", size: 48))
+                            .foregroundStyle(.yellow)
+                            .background(.blue)
+                        Text("Start a Game")
+                            .font(.custom("Pokemon Hollow", size: 48))
+                            .foregroundStyle(.black)
+                    }
                 }
-                Spacer()
+                .frame(maxWidth: .greatestFiniteMagnitude, maxHeight: 100)
+                .background(.blue)
+                .clipShape(RoundedRectangle(cornerRadius: 20))
+
+                
+                //Spacer()
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .padding()

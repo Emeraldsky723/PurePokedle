@@ -76,312 +76,213 @@ struct GameView: View {
 
     var body: some View {
         VStack {
-            
+
             //// FIRST ONE
-            
-            
+
             ZStack {
-                
                 TextField(text, text: $text)
                     .onSubmit {
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text)
                         print(guessSubmitterInpu)
-                        
+
                         array = splitItUp(guess: guessSubmitterInpu)
-                        
-                        
-                        
+
                         guessSubmitterInput = getGreens(
                             splitUpGuess: array,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
+
                         counter = counter + 1
-                        
+
                         stay = true
                         stay1 = false
-                        
+
                         print(stay1)
-                        
+
                         focusedField = .box2
-                        
+
                         textH = text
                         text = ""
-                        
+
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                    .background(.rotomBlue)
                     .focused($focusedField, equals: .box1)
                 //   .disabled(stay)
-                
-                HStack{
-                    
+
+                HStack {
+
                     ForEach(0..<textH.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput, i: i) {
-                            
+
                             Text(array[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
             }
-            
-            
-            
+
             // FIRST ONE END
-            ZStack{
-            TextField("", text: $text2)
-                .onSubmit {
-                    
-                    
-                    
-                    
-                    var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
-                    print(guessSubmitterInpu)
-                    
-                    array2 = splitItUp(guess: guessSubmitterInpu)
-                    
-                    
-                    
-                    guessSubmitterInput2 = getGreens(
-                        splitUpGuess: array2,
-                        splitUpAnswer: name
-                    )
-                    
-                    
-                    
-                    
-                    
-                    counter = counter + 1
-                    print(counter)
-                    stay1 = true
-                    stay2 = false
-                    focusedField = .box3
-                    
-                    text2H = text2
-                    text2 = ""
-                    
-                    
-                }
-                .frame(width: 370, height: 100)
-                .background(.red)
-                .focused($focusedField, equals: .box2)
-            //  .disabled(stay1)
-                HStack{
-                    
+            ZStack {
+                TextField("", text: $text2)
+                    .onSubmit {
+
+                        var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
+                        print(guessSubmitterInpu)
+
+                        array2 = splitItUp(guess: guessSubmitterInpu)
+
+                        guessSubmitterInput2 = getGreens(
+                            splitUpGuess: array2,
+                            splitUpAnswer: name
+                        )
+
+                        counter = counter + 1
+                        print(counter)
+                        stay1 = true
+                        stay2 = false
+                        focusedField = .box3
+
+                        text2H = text2
+                        text2 = ""
+
+                    }
+                    .frame(width: 370, height: 100)
+                    .background(.rotomBlue)
+                    .focused($focusedField, equals: .box2)
+                //  .disabled(stay1)
+                HStack {
+
                     ForEach(0..<text2H.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput2, i: i) {
-                            
+
                             Text(array2[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array2[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
-            
-        }
+
+            }
             // SECOND ONE END
-            ZStack{
+            ZStack {
                 TextField("", text: $text3)
                     .onSubmit {
-                        
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text3)
                         print(guessSubmitterInpu)
-                        
+
                         array3 = splitItUp(guess: guessSubmitterInpu)
-                        
-                        
-                        
+
                         guessSubmitterInput3 = getGreens(
                             splitUpGuess: array3,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                         counter = counter + 1
                         print(counter)
                         stay2 = true
                         stay3 = false
                         focusedField = .box4
-                        
+
                         text3H = text3
                         text3 = ""
-                        
-                        
+
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                    .background(.rotomBlue)
                     .focused($focusedField, equals: .box3)
                 //  .disabled(stay2)
-                HStack{
-                    
+                HStack {
+
                     ForEach(0..<text3H.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput3, i: i) {
-                            
+
                             Text(array3[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array3[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
             }
             // THIRD ONE END
-            ZStack{
+            ZStack {
                 TextField("", text: $text4)
                     .onSubmit {
-                        
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text4)
                         print(guessSubmitterInpu)
-                        
+
                         array4 = splitItUp(guess: guessSubmitterInpu)
-                        
-                        
-                        
+
                         guessSubmitterInput4 = getGreens(
                             splitUpGuess: array4,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
+
                         counter = counter + 1
                         print(counter)
                         stay3 = true
-                        
+
                         stay4 = false
                         focusedField = .box5
                         text4H = text4
                         text4 = ""
-                        
-                        
+
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                    .background(.rotomBlue)
                     .focused($focusedField, equals: .box4)
                 // .disabled(stay3)
-                HStack{
-                    
+                HStack {
+
                     ForEach(0..<text4H.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput4, i: i) {
-                            
+
                             Text(array4[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array4[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
             }
             // FOURTH ONE DONE
-            ZStack{
+            ZStack {
                 TextField("", text: $text5)
                     .onSubmit {
-                        
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text5)
                         print(guessSubmitterInpu)
-                        
+
                         array5 = splitItUp(guess: guessSubmitterInpu)
-                        
-                        
-                        
+
                         guessSubmitterInput5 = getGreens(
                             splitUpGuess: array5,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                         counter = counter + 1
                         print(counter)
                         stay4 = true
@@ -389,111 +290,72 @@ struct GameView: View {
                         focusedField = .box6
                         text5H = text5
                         text5 = ""
-                        
-                        
+
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                    .background(.rotomBlue)
                     .focused($focusedField, equals: .box5)
                 //  .disabled(stay4)
-                
-                HStack{
-                    
+
+                HStack {
+
                     ForEach(0..<text5H.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput5, i: i) {
-                            
+
                             Text(array5[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array5[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
             }
             // FIFTH ONE DONE
-            ZStack{
+            ZStack {
                 TextField("", text: $text6)
                     .onSubmit {
-                        
-                        
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text6)
                         print(guessSubmitterInpu)
-                        
+
                         array6 = splitItUp(guess: guessSubmitterInpu)
-                        
-                        
-                        
+
                         guessSubmitterInput6 = getGreens(
                             splitUpGuess: array6,
                             splitUpAnswer: name
                         )
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                         counter = counter + 1
                         print(counter)
                         stay5 = true
                         //  focusedField = .box6
-                        
+
                         text6H = text6
                         text6 = ""
-                        
-                        
+
                     }
                     .frame(width: 370, height: 100)
-                    .background(.red)
+                    .background(.rotomBlue)
                 // .focused($focusedField, equals: .box1)
                 //   .disabled(stay5)
-                HStack{
-                    
+                HStack {
+
                     ForEach(0..<text6H.count, id: \.self) { i in
-                        
-                        
-                        
+
                         if checkForGreen(list: guessSubmitterInput6, i: i) {
-                            
+
                             Text(array6[i])
                                 .background(.green)
-                            
-                            
-                        }
-                        else{
+
+                        } else {
                             Text(array6[i])
                                 .background(.gray)
                         }
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
-                        
+
                     }
                 }
             }
@@ -514,15 +376,15 @@ struct GameView: View {
             Text("Congrats, You guessed \(pokemon.name) Correctly!")
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+        .background(.rotom)
 
         .alert("You Lose", isPresented: $done) {
             Text(
                 "I'm Sorry, The Correct answer was \(pokemon.name), But goodluck next time"
             )
         }
-        .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(.black)
+
+
     }
 
     func toString(splitup: [String]) -> String {
@@ -547,24 +409,19 @@ struct GameView: View {
         return (holder)
 
     }
-    
-    
-    func checkForGreen(list: [Int], i: Int) -> Bool
-    {
+
+    func checkForGreen(list: [Int], i: Int) -> Bool {
         var checker = false
-        
-        for j in 0..<list.count
-        {
-            if i == list[j]{
+
+        for j in 0..<list.count {
+            if i == list[j] {
                 checker = true
             }
-            
-            
+
         }
-        
+
         return checker
     }
-    
 
     func addBlanks(guessOrAnswer: String) -> String {
 
@@ -606,13 +463,10 @@ struct GameView: View {
 
         return false
     }
-    func split(guess: String) -> [String]
-    {
+    func split(guess: String) -> [String] {
         var ans: [String] = Array(repeating: "", count: 12)
-        for i in 0...11
-        {
-            for letter in guess
-            {
+        for i in 0...11 {
+            for letter in guess {
                 ans[i] = String(letter)
             }
         }
