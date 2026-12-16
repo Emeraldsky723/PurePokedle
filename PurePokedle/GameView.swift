@@ -81,6 +81,7 @@ struct GameView: View {
 
             ZStack {
                 TextField(text, text: $text)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text)
@@ -106,7 +107,7 @@ struct GameView: View {
                         text = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($focusedField, equals: .box1)
                 //   .disabled(stay)
@@ -132,6 +133,7 @@ struct GameView: View {
             // FIRST ONE END
             ZStack {
                 TextField("", text: $text2)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text2)
@@ -154,7 +156,7 @@ struct GameView: View {
                         text2 = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($focusedField, equals: .box2)
                 //  .disabled(stay1)
@@ -179,6 +181,7 @@ struct GameView: View {
             // SECOND ONE END
             ZStack {
                 TextField("", text: $text3)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text3)
@@ -201,7 +204,7 @@ struct GameView: View {
                         text3 = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($focusedField, equals: .box3)
                 //  .disabled(stay2)
@@ -225,6 +228,7 @@ struct GameView: View {
             // THIRD ONE END
             ZStack {
                 TextField("", text: $text4)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text4)
@@ -247,7 +251,7 @@ struct GameView: View {
                         text4 = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($focusedField, equals: .box4)
                 // .disabled(stay3)
@@ -271,6 +275,7 @@ struct GameView: View {
             // FOURTH ONE DONE
             ZStack {
                 TextField("", text: $text5)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text5)
@@ -292,7 +297,7 @@ struct GameView: View {
                         text5 = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($focusedField, equals: .box5)
                 //  .disabled(stay4)
@@ -317,6 +322,7 @@ struct GameView: View {
             // FIFTH ONE DONE
             ZStack {
                 TextField("", text: $text6)
+                    .autocorrectionDisabled()
                     .onSubmit {
 
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text6)
@@ -338,7 +344,7 @@ struct GameView: View {
                         text6 = ""
 
                     }
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                 // .focused($focusedField, equals: .box1)
                 //   .disabled(stay5)
@@ -460,7 +466,7 @@ struct GameView: View {
         return f
     }
     func isRight(guess: String, pokemon: String) -> Bool {
-
+        
         return false
     }
     func split(guess: String) -> [String] {
