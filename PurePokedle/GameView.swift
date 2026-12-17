@@ -41,6 +41,19 @@ struct GameView: View {
     @State var text5H = ""
     @State var text6H = ""
     @State var counter = 0
+    
+    
+    
+    @State var guessColors1: [Color] = []
+    @State var guessColors2: [Color] = []
+    @State var guessColors3: [Color] = []
+    @State var guessColors4: [Color] = []
+    @State var guessColors5: [Color] = []
+    @State var guessColors6: [Color] = []
+    
+    
+    
+    
     @State var guessSubmitterInput: [Int] = []
     @State var guessSubmitterInput2: [Int] = []
     @State var guessSubmitterInput3: [Int] = []
@@ -131,28 +144,7 @@ struct GameView: View {
                 
                 
                 //// FIRST ONE
-                HStack{
-                    if(box1){
-                  // this is the place from the commit message !!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-            
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        Spacer()
-                        
-                    }
-                    
-                    
-                    
-                    
+                
                 ZStack {
                     TextField(inputPrompter, text: $text)
                         .onSubmit {
@@ -173,7 +165,7 @@ struct GameView: View {
                                 splitUpAnswer: name
                             )
                             
-                            guessSubmitterInput = getGreens(
+                            guessColors1 = getColors(
                                 splitUpGuess: array,
                                 splitUpAnswer: name
                             )
@@ -192,29 +184,20 @@ struct GameView: View {
                             
                         }
                     
-                        .frame(width: 370, height: 100)
+                        .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .background(.rotomBlue)
                         .focused($box1)
                         .disabled(stay)
                     
-                    HStack {
-                        
-                        ForEach(0..<textH.count, id: \.self) { i in
-                            
-                            if checkForGreen(list: guessSubmitterInput, i: i) {
-                                
-                                Text(array[i])
-                                    .background(.green)
-                                
-                            } else {
-                                Text(array[i])
-                                    .background(.gray)
-                            }
-                            
+                    HStack(spacing: 4) {
+                        ForEach(0..<array.count, id: \.self) { i in
+                            Text(array[i] == " " ? "_" : array[i])
+                                .frame(width: 22, height: 28)
+                                .background(i < guessColors1.count ? guessColors1[i] : .gray)
                         }
                     }
                 }
-            }
+            
             
             // FIRST ONE END
             ZStack {
@@ -236,7 +219,7 @@ struct GameView: View {
                             splitUpAnswer: name
                         )
                         
-                        guessSubmitterInput2 = getGreens(
+                        guessColors2 = getColors(
                             splitUpGuess: array2,
                             splitUpAnswer: name
                         )
@@ -255,23 +238,13 @@ struct GameView: View {
                     .background(.rotomBlue)
                     .focused($box2)
                     .disabled(stay1)
-                HStack {
-                    
-                    ForEach(0..<text2H.count, id: \.self) { i in
-                        
-                        if checkForGreen(list: guessSubmitterInput2, i: i) {
-
-                            Text(array2[i])
-                                .background(.green)
-                            
-                        } else {
-                            Text(array2[i])
-                                .background(.gray)
-                        }
-                        
+                HStack(spacing: 4) {
+                    ForEach(0..<array2.count, id: \.self) { i in
+                        Text(array2[i] == " " ? "_" : array2[i])
+                            .frame(width: 22, height: 28)
+                            .background(i < guessColors2.count ? guessColors2[i] : .gray)
                     }
                 }
-
             }
             // SECOND ONE END
             ZStack {
@@ -292,7 +265,7 @@ struct GameView: View {
                             splitUpAnswer: name
                         )
                         
-                        guessSubmitterInput3 = getGreens(
+                        guessColors3 = getColors(
                             splitUpGuess: array3,
                             splitUpAnswer: name
                         )
@@ -311,25 +284,12 @@ struct GameView: View {
                     .background(.rotomBlue)
                     .focused($box3)
                     .disabled(stay2)
-                HStack {
-                    
-                    ForEach(0..<text3H.count, id: \.self) { i in
-                        
-                        if checkForGreen(list: guessSubmitterInput3, i: i) {
-
-                            Text(array3[i])
-                                .background(.green)
-                                .multilineTextAlignment(.trailing)
-                            
-                        } else {
-                            Text(array3[i])
-                                .background(.gray)
-                                .multilineTextAlignment(.trailing)
-                        }
-                        
+                HStack(spacing: 4) {
+                    ForEach(0..<array3.count, id: \.self) { i in
+                        Text(array3[i] == " " ? "_" : array3[i])
+                            .frame(width: 22, height: 28)
+                            .background(i < guessColors3.count ? guessColors3[i] : .gray)
                     }
-                    
-                   
                 }
             }
             // THIRD ONE END
@@ -352,7 +312,7 @@ struct GameView: View {
                             splitUpAnswer: name
                         )
                         
-                        guessSubmitterInput4 = getGreens(
+                        guessColors4 = getColors(
                             splitUpGuess: array4,
                             splitUpAnswer: name
                         )
@@ -371,20 +331,11 @@ struct GameView: View {
                     .background(.rotomBlue)
                     .focused($box4)
                     .disabled(stay3)
-                HStack {
-                    
-                    ForEach(0..<text4H.count, id: \.self) { i in
-                        
-                        if checkForGreen(list: guessSubmitterInput4, i: i) {
-
-                            Text(array4[i])
-                                .background(.green)
-                            
-                        } else {
-                            Text(array4[i])
-                                .background(.gray)
-                        }
-                        
+                HStack(spacing: 4) {
+                    ForEach(0..<array4.count, id: \.self) { i in
+                        Text(array4[i] == " " ? "_" : array4[i])
+                            .frame(width: 22, height: 28)
+                            .background(i < guessColors4.count ? guessColors4[i] : .gray)
                     }
                 }
             }
@@ -410,7 +361,7 @@ struct GameView: View {
                             splitUpAnswer: name
                         )
                         
-                        guessSubmitterInput5 = getGreens(
+                        guessColors5 = getColors(
                             splitUpGuess: array5,
                             splitUpAnswer: name
                         )
@@ -425,25 +376,15 @@ struct GameView: View {
                         
                     }
                 
-                    .frame(width: 370, height: 100)
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
                     .background(.rotomBlue)
                     .focused($box5)
                     .disabled(stay4)
-                
-                HStack {
-                    
-                    ForEach(0..<text5H.count, id: \.self) { i in
-                        
-                        if checkForGreen(list: guessSubmitterInput5, i: i) {
-
-                            Text(array5[i])
-                                .background(.green)
-                            
-                        } else {
-                            Text(array5[i])
-                                .background(.gray)
-                        }
-                        
+                HStack(spacing: 4) {
+                    ForEach(0..<array5.count, id: \.self) { i in
+                        Text(array5[i] == " " ? "_" : array5[i])
+                            .frame(width: 22, height: 28)
+                            .background(i < guessColors5.count ? guessColors5[i] : .gray)
                     }
                 }
             }
@@ -455,7 +396,7 @@ struct GameView: View {
                         
                         
                         inputPrompter6 = ""
-                        
+
                         var guessSubmitterInpu = addBlanks(guessOrAnswer: text6)
                         print(guessSubmitterInpu)
                         
@@ -466,7 +407,7 @@ struct GameView: View {
                             splitUpAnswer: name
                         )
                         
-                        guessSubmitterInput6 = getGreens(
+                        guessColors6 = getColors(
                             splitUpGuess: array6,
                             splitUpAnswer: name
                         )
@@ -489,23 +430,13 @@ struct GameView: View {
                     .background(.rotomBlue)
                     .focused($box6)
                     .disabled(stay5)
-                HStack {
-                    
-                    ForEach(0..<text6H.count, id: \.self) { i in
-                        
-                        if checkForGreen(list: guessSubmitterInput6, i: i) {
-
-                            Text(array6[i])
-                                .background(.green)
-                            
-                        } else {
-                            Text(array6[i])
-                                .background(.gray)
-                        }
-                        
+                HStack(spacing: 4) {
+                    ForEach(0..<array6.count, id: \.self) { i in
+                        Text(array6[i] == " " ? "_" : array6[i])
+                            .frame(width: 22, height: 28)
+                            .background(i < guessColors6.count ? guessColors6[i] : .gray)
                     }
-                }
-            }
+                }            }
             // SIXTH ONE DONE
         }
         .padding(10)
@@ -550,8 +481,15 @@ struct GameView: View {
                 
                 right = false
                 
-                textH = ""
+                text = ""
+                text2 = ""
+                text3 = ""
+                text4 = ""
+                text5 = ""
+                text6 = ""
                 
+                
+                textH = ""
                 text2H = ""
                 text3H = ""
                 text4H = ""
@@ -618,6 +556,15 @@ struct GameView: View {
                 text5H = ""
                 text6H = ""
                 counter = 0
+                
+                guessColors1 = []
+                guessColors2 = []
+                guessColors3 = []
+                guessColors4 = []
+                guessColors5 = []
+                guessColors6 = []
+                
+                
                 guessSubmitterInput = []
                 guessSubmitterInput2 = []
                 guessSubmitterInput3 = []
@@ -685,6 +632,21 @@ struct GameView: View {
                 text5H = ""
                 text6H = ""
                 counter = 0
+                
+                guessColors1 = []
+                guessColors2 = []
+                guessColors3 = []
+                guessColors4 = []
+                guessColors5 = []
+                guessColors6 = []
+                
+                text = ""
+                text2 = ""
+                text3 = ""
+                text4 = ""
+                text5 = ""
+                text6 = ""
+                
                 guessSubmitterInput = []
                 guessSubmitterInput2 = []
                 guessSubmitterInput3 = []
@@ -744,6 +706,24 @@ struct GameView: View {
                 text5H = ""
                 text6H = ""
                 counter = 0
+                
+                
+                
+                guessColors1 = []
+                guessColors2 = []
+                guessColors3 = []
+                guessColors4 = []
+                guessColors5 = []
+                guessColors6 = []
+                
+                
+                text = ""
+                text2 = ""
+                text3 = ""
+                text4 = ""
+                text5 = ""
+                text6 = ""
+                
                 guessSubmitterInput = []
                 guessSubmitterInput2 = []
                 guessSubmitterInput3 = []
@@ -814,11 +794,10 @@ func isRight(splitUpGuess: [String], splitUpAnswer: [String]) -> Bool {
 }
 
 
-
 func getGreens(splitUpGuess: [String], splitUpAnswer: [String]) -> [Int] {
     var holder: [Int] = []
     for i in 0..<splitUpAnswer.count {
-        if (splitUpGuess[i] == splitUpAnswer[i]) && splitUpAnswer[i] != " " {
+        if (splitUpGuess[i] == splitUpAnswer[i])  {
             holder.append(i)
         }
     }
@@ -839,7 +818,28 @@ func checkForGreen(list: [Int], i: Int) -> Bool {
 }
 
 
-
+func getColors(splitUpGuess: [String], splitUpAnswer: [String]) -> [Color] {
+    var result = Array(repeating: Color.gray, count: splitUpAnswer.count)
+    var remainingAnswer = splitUpAnswer
+    for i in 0..<splitUpAnswer.count {
+        if splitUpGuess[i] == splitUpAnswer[i] {
+            result[i] = .green
+            remainingAnswer[i] = ""
+        }
+    }
+    
+        for i in 0..<splitUpGuess.count {
+            if result[i] != .green && splitUpGuess[i] != " " {
+                if let matchIndex = remainingAnswer.firstIndex(of: splitUpGuess[i]) {
+                    result[i] = .yellow
+                    remainingAnswer[matchIndex] = ""
+                }
+            }
+        }
+    
+    
+    return result
+}
 
 
 
