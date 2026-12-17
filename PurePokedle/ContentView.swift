@@ -6,8 +6,17 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
+    
+   
+    
+    
+    @Environment(\.modelContext) var context
+    
+    @Query var previousGames: [gameSaverClass]
+    
     var body: some View {
         NavigationStack{
             VStack{
@@ -28,7 +37,7 @@ struct ContentView: View {
                 
                // Spacer()
                 NavigationLink{
-                    GameView()
+                    GameView(games: previousGames)
                 }
                 label:{
                     ZStack{
